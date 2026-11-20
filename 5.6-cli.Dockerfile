@@ -91,9 +91,19 @@ RUN set -xe; \
 	apk del .fetch-deps
 
 COPY docker-php-source /usr/local/bin/
-# php2shell (CVE-2026-109618, CVE-2026-109619) backport for the EOL 5.6 branch
-# https://github.com/Anton-Barinov/php2shell-patches
-COPY php2shell-5.6-enhanced-universal.patch /usr/src/php-patches/
+
+# Backports for the EOL 5.6 branch from https://github.com/Anton-Barinov/php2shell-patches:
+# - CVE-2026-109618 (php2shell)
+# - CVE-2026-109619 (php2shell)
+# - CVE-2026-115560
+# - CVE-2026-126714
+# - CVE-2026-129496
+# - CVE-2026-128064
+COPY php2shell-5.6-enhanced-universal.patch \
+	cve-2026-126714-php5.patch \
+	cve-2026-128064-php5.patch \
+	cve-2026-129496-php5.patch \
+	/usr/src/php-patches/
 
 RUN set -xe \
 	&& apk add --no-cache --virtual .build-deps \
