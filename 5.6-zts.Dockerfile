@@ -98,11 +98,13 @@ COPY docker-php-source /usr/local/bin/
 # - CVE-2026-109619 (php2shell)
 # - CVE-2026-115560
 # - CVE-2026-126714
-# - CVE-2026-129496
 # - CVE-2026-128064
+# - CVE-2026-129289
+# - CVE-2026-129496
 COPY php2shell-5.6-enhanced-universal.patch \
 	cve-2026-126714-php5.patch \
 	cve-2026-128064-php5.patch \
+	cve-2026-129289-php5.patch \
 	cve-2026-129496-php5.patch \
 	/usr/src/php-patches/
 
