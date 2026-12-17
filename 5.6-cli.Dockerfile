@@ -90,7 +90,7 @@ RUN set -xe; \
 	\
 	apk del .fetch-deps
 
-COPY docker-php-source /usr/local/bin/
+COPY --chmod=0755 docker-php-source /usr/local/bin/
 
 # Backports for the EOL 5.6 branch from https://github.com/Anton-Barinov/php2shell-patches:
 # - CVE-2026-109618 (php2shell)
@@ -180,8 +180,8 @@ RUN set -xe \
 	&& pecl update-channels \
 	&& rm -rf /tmp/pear ~/.pearrc
 
-COPY docker-php-ext-* /usr/local/bin/
-COPY docker-php-entrypoint-cli /usr/local/bin/docker-php-entrypoint
+COPY --chmod=0755 docker-php-ext-* /usr/local/bin/
+COPY --chmod=0755 docker-php-entrypoint-cli /usr/local/bin/docker-php-entrypoint
 
 ENTRYPOINT ["docker-php-entrypoint"]
 CMD ["php", "-a"]
